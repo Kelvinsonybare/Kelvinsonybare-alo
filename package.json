@@ -1,0 +1,21 @@
+{
+  "name": "alo",
+  "private": true,
+  "description": "Àlọ́: read, listen or read along with African stories. Concept test build by Kelvin Sonybare.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "web": "npm run dev -w @alo/web",
+    "web:build": "npm run build -w @alo/web",
+    "ios": "npm run start -w @alo/ios",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
