@@ -1,6 +1,6 @@
 import { estimatedMinutes, type Book } from "@alo/catalogue";
 import { router } from "expo-router";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useColours } from "@/lib/theme";
 import { Cover, Icon } from "./brand";
@@ -12,11 +12,11 @@ export function meta(b: Book) {
 }
 
 /** iOS inset grouped section: rounded card, hairlines inset past the leading content. */
-export function Group({ children, inset = 68 }: { children: ReactNode[]; inset?: number }) {
+export function Group({ children, inset = 68 }: { children: ReactNode; inset?: number }) {
   const c = useColours();
   return (
     <View style={[s.group, { backgroundColor: c.card }]}>
-      {children.map((child, i) => (
+      {Children.toArray(children).map((child, i) => (
         <View key={i}>
           {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.hairline, marginLeft: inset }} />}
           {child}
