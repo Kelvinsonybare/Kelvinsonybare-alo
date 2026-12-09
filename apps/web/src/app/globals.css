@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Àlọ́ tokens (mirrors packages/brand/src/tokens.ts). */
+:root {
+  --night: #1B1A3B; --moon: #F0B23A; --clay: #B9472F; --palm: #2F6B4F;
+  --paper: #FBF8F3; --sand: #EFE7DA;
+  --ink: #16151F; --ink-2: #4A4753; --ink-3: #6F6B76;
+  --hair: rgba(22, 21, 31, 0.10); --card: #FFFFFF; --fill: #F1ECE3;
+  --moon-hl: #FBE7B5; --palm-tint: #E7F0EA;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --clay: #E07A5F; --palm: #7FBF9A; --paper: #121124; --sand: #1B1A3B;
+    --ink: #F3EFE6; --ink-2: #C9C5D6; --ink-3: #9C98AE;
+    --hair: rgba(243, 239, 230, 0.12); --card: #1D1C33; --fill: #26253F;
+    --moon-hl: #4A3B12; --palm-tint: #1E3328;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-night: var(--night); --color-moon: var(--moon); --color-clay: var(--clay); --color-palm: var(--palm);
+  --color-paper: var(--paper); --color-sand: var(--sand);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3);
+  --color-hair: var(--hair); --color-card: var(--card); --color-fill: var(--fill);
+  --color-moon-hl: var(--moon-hl); --color-palm-tint: var(--palm-tint);
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; border-radius: 4px; }
+
+/* Book covers look like books: small corners, a spine, a real shadow. */
+.cover { border-radius: 3px; overflow: hidden; flex: none;
+  box-shadow: 0 1px 2px rgba(22, 21, 31, .18), 0 10px 22px -12px rgba(22, 21, 31, .45); }
+.cover svg { display: block; width: 100%; height: 100%; }
+
+/* Hand-placed tone marks for fonts that can't stack them (see docs/UI-PRINCIPLES.md). */
+.yo { position: relative; display: inline-block; }
+.yo-mark { position: absolute; left: 50%; top: .06em; width: .085em; height: .24em; background: currentColor;
+  clip-path: polygon(8% 0, 92% 0, 64% 100%, 36% 100%); transform: translateX(-30%) rotate(40deg); }
+.yo-mark.grave { transform: translateX(-70%) rotate(-40deg); }
+.yo-cap .yo-mark { top: -.2em; }
+
+/* Read-along: the narrated sentence, and the word being spoken. */
+.ra-sentence { background: var(--moon-hl); border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ra-word { text-decoration: underline; text-decoration-color: var(--clay); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
