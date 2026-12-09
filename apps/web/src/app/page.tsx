@@ -8,6 +8,7 @@ import { Cover, Icon } from "@/components/Brand";
 import { BookList, altFor } from "@/components/Rows";
 import { Marked } from "@/components/Marked";
 import { usePrefs } from "@/lib/prefs";
+import { useAccount } from "@/lib/account";
 
 function greeting() {
   const h = new Date().getHours();
@@ -17,6 +18,8 @@ function greeting() {
 export default function Home() {
   const router = useRouter();
   const { prefs } = usePrefs();
+  const { enabled, session } = useAccount();
+  const who = (session?.user.user_metadata?.display_name as string | undefined) ?? session?.user.email;
   useEffect(() => { if (prefs && !prefs.languages) router.replace("/welcome"); }, [prefs, router]);
 
   const last = prefs ? Object.values(prefs.progress).sort((a, b) => b.updatedAt - a.updatedAt)[0] : undefined;
@@ -27,8 +30,17 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-[920px] px-5 pt-8 md:px-10 md:pt-12">
-      <p className="text-[13px] font-medium text-ink-3">{prefs ? greeting() : " "}</p>
-      <h1 className="font-serif text-[32px] font-semibold tracking-[-0.02em]">Home</h1>
+      <div className="flex items-end justify-between">
+        <div>
+          <p className="text-[13px] font-medium text-ink-3">{prefs ? `${greeting()}${session?.user.user_metadata?.display_name ? `, ${who}` : ""}` : "\u00a0"}</p>
+          <h1 className="font-serif text-[32px] font-semibold tracking-[-0.02em]">Home</h1>
+        </div>
+        {enabled && (
+          <Link href="/account" aria-label={session ? "Your account" : "Sign in"} className="mb-1 grid size-10 place-items-center rounded-full bg-sand text-[15px] font-semibold text-ink md:hidden">
+            {session ? (who ?? "?").slice(0, 1).toUpperCase() : <Icon name="user" size={18} />}
+          </Link>
+        )}
+      </div>
 
       {lastBook && lastChapter ? (
         <Link href={`/read/${lastBook.id}/${lastChapter.id}`} className="mt-5 flex items-center gap-4 rounded-2xl bg-card p-3.5 hover:bg-fill/40">

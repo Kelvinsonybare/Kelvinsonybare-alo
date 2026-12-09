@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { IconName } from "@alo/brand";
+import { useAccount } from "@/lib/account";
 import { Icon, Mark, Wordmark } from "./Brand";
 
 const nav: { href: string; label: string; icon: IconName }[] = [
@@ -17,6 +18,8 @@ const active = (path: string, href: string) => (href === "/" ? path === "/" : pa
 /** Web-native shell: a sidebar on wide screens, a bottom tab bar on phones. */
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+  const { enabled, session } = useAccount();
+  const who = (session?.user.user_metadata?.display_name as string | undefined) ?? session?.user.email;
   const bare = path.startsWith("/welcome") || path.startsWith("/read/");
   if (bare) return <>{children}</>;
   return (
@@ -37,7 +40,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
-        <p className="mt-auto px-2 text-[12px] leading-snug text-ink-3">Test build. Purchases are simulated.</p>
+        <div className="mt-auto">
+          {enabled && (
+            <Link href="/account" aria-current={path === "/account" ? "page" : undefined}
+              className={`mb-4 flex items-center gap-3 rounded-lg px-2.5 py-2 text-[15px] font-medium ${path === "/account" ? "bg-fill text-ink" : "text-ink-2 hover:bg-fill/60"}`}>
+              <Icon name="user" size={20} className={path === "/account" ? "text-clay" : ""} /><span className="truncate">{who ?? "Sign in"}</span>
+            </Link>
+          )}
+          <p className="px-2 text-[12px] leading-snug text-ink-3">Test build. Purchases are simulated.</p>
+        </div>
       </aside>
       <main id="main" className="pb-24 md:pb-10">{children}</main>
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t border-hair bg-paper/95 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur md:hidden">

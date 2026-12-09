@@ -8,6 +8,7 @@ import "@fontsource/fraunces/600.css";
 import "@fontsource/fraunces/400-italic.css";
 import "./globals.css";
 import { Shell } from "@/components/Shell";
+import { AccountProvider } from "@/lib/account";
 
 export const metadata: Metadata = {
   title: { default: "Àlọ́", template: "%s · Àlọ́" },
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <Shell>{children}</Shell>
+        <AccountProvider>
+          <Shell>{children}</Shell>
+        </AccountProvider>
       </body>
     </html>
   );
