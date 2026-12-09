@@ -51,7 +51,7 @@ export default function Home() {
             <span className="block font-semibold"><Marked text={folktales[0].title} /></span>
             <span className="block text-[13px] text-ink-3">A Yoruba folktale about clever words and greed</span>
           </span>
-          <Icon name="chevL" size={16} className="rotate-180 text-ink-3" />
+          <Icon name="chevR" size={16} className="text-ink-3" />
         </Link>
       )}
 

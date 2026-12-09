@@ -16,6 +16,7 @@ export const icons = {
   download: "<path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14\"/>",
   check: "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>",
   chevL: "<path d=\"m15 5-7 7 7 7\"/>",
+  chevR: "<path d=\"m9 5 7 7-7 7\"/>",
   chevD: "<path d=\"m6 9 6 6 6-6\"/>",
   more: "<circle cx=\"5.5\" cy=\"12\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"18.5\" cy=\"12\" r=\"1.3\" fill=\"currentColor\"/>",
   heart: "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z\"/>",

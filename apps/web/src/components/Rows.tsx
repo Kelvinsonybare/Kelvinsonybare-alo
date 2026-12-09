@@ -22,7 +22,7 @@ export function BookList({ items }: { items: Book[] }) {
               <span className="block truncate font-semibold"><Marked text={b.title} /></span>
               <span className="block truncate text-[13px] text-ink-3"><Marked text={meta(b)} /></span>
             </span>
-            <Icon name="chevL" size={16} className="rotate-180 text-ink-3" />
+            <Icon name="chevR" size={16} className="text-ink-3" />
           </Link>
         </li>
       ))}
