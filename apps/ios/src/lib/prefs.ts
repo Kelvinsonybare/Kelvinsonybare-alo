@@ -1,20 +1,20 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useCallback, useSyncExternalStore } from "react";
 import type { Lang } from "@alo/catalogue";
-import type { Progress, ProgressMap } from "@alo/sync";
+import { defaultSettings, type Progress, type ProgressMap, type Settings } from "@alo/sync";
 
-export type { Progress };
+export type { Progress, Settings };
 
 /**
  * Reader preferences and progress, kept on the device. With an account, the
  * same data syncs to Supabase (see lib/account.tsx). Same shape as the web app.
  */
-export interface Prefs { loaded: boolean; languages: Lang[] | null; progress: ProgressMap }
+export interface Prefs { loaded: boolean; languages: Lang[] | null; progress: ProgressMap; settings: Settings }
 
 const KEY = "alo:v1";
-let state: Prefs = { loaded: false, languages: null, progress: {} };
+let state: Prefs = { loaded: false, languages: null, progress: {}, settings: defaultSettings };
 const listeners = new Set<() => void>();
-type Change = { kind: "progress"; item: Progress } | { kind: "languages"; languages: Lang[] };
+type Change = { kind: "progress"; item: Progress } | { kind: "languages"; languages: Lang[] } | { kind: "settings"; settings: Settings };
 const changeListeners = new Set<(c: Change) => void>();
 const emit = () => listeners.forEach((l) => l());
 
@@ -43,9 +43,15 @@ export function usePrefs() {
     changeListeners.forEach((fn) => fn({ kind: "languages", languages }));
   }, []);
   const saveProgress = useCallback((p: Omit<Progress, "updatedAt">) => {
-    const item = { ...p, updatedAt: Date.now() };
+    // Once finished, a book stays finished even if you reopen an earlier part.
+    const item: Progress = { ...p, status: p.status ?? state.progress[p.bookId]?.status ?? "reading", updatedAt: Date.now() };
     write({ ...state, progress: { ...state.progress, [p.bookId]: item } });
     changeListeners.forEach((fn) => fn({ kind: "progress", item }));
   }, []);
-  return { prefs, setLanguages, saveProgress };
+  const setSettings = useCallback((patch: Partial<Settings>) => {
+    const settings = { ...state.settings, ...patch };
+    write({ ...state, settings });
+    changeListeners.forEach((fn) => fn({ kind: "settings", settings }));
+  }, []);
+  return { prefs, setLanguages, saveProgress, setSettings };
 }

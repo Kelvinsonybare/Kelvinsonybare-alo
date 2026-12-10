@@ -1,7 +1,7 @@
 import type { Session } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AppState } from "react-native";
-import { pushLanguages, pushProgress, syncAll, type Progress } from "@alo/sync";
+import { pushLanguages, pushProgress, pushSettings, syncAll, type Progress } from "@alo/sync";
 import { prefsStore } from "./prefs";
 import { accountsEnabled, supabase } from "./supabase";
 
@@ -29,7 +29,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     try {
       const local = prefsStore.get();
       const res = await syncAll(supabase, uid, { progress: local.progress, languages: local.languages });
-      prefsStore.replace({ progress: res.progress, languages: res.languages ?? local.languages });
+      prefsStore.replace({ progress: res.progress, languages: res.languages ?? local.languages, ...(res.settings ? { settings: res.settings } : {}) });
       setSync("synced");
       setLastSynced(Date.now());
     } catch {
@@ -54,6 +54,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (!supabase || !uid) return;
     const db = supabase;
     if (c.kind === "languages") { pushLanguages(db, uid, c.languages).catch(() => setSync("offline")); return; }
+    if (c.kind === "settings") { pushSettings(db, uid, c.settings).catch(() => setSync("offline")); return; }
     pending.current.set(c.item.bookId, c.item);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(async () => {

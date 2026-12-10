@@ -53,6 +53,15 @@ recent position wins), and everything keeps working offline. Set
 in `apps/ios/.env`) to switch accounts on; see the `.env.example` files.
 Database setup: run `supabase/schema.sql` once in the Supabase SQL Editor.
 
-Next: audio, read-along and offline downloads once narration is recorded. In
-this test build, purchases are simulated and sample books have only their
-opening chapter.
+**Milestone 3a (offline parts):** "Read along" in the reader on both apps
+lights each sentence and underlines each word at a storytelling pace. It is
+silent and labelled "Preview · no sound yet" until narration is recorded; the
+same engine (`packages/readalong`) will follow the audio. On the web, books
+can be downloaded to read offline (a service worker keeps their pages). On
+iPhone the text ships with the app, so it always reads offline. Library has
+a Finished view, and the Wi-Fi only and data saver settings sync with the
+account.
+
+Next (milestone 3b): narration audio, alignment and audio downloads, once
+recordings exist. In this test build, purchases are simulated and sample
+books have only their opening chapter.

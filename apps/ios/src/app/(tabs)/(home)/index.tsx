@@ -3,6 +3,7 @@ import { Link, router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Cover, Icon } from "@/components/brand";
 import { BookRow, coverLabel, Group, SectionTitle } from "@/components/list";
+import { OfflineNote } from "@/components/offline";
 import { usePrefs } from "@/lib/prefs";
 import { useColours } from "@/lib/theme";
 
@@ -16,6 +17,7 @@ export default function Home() {
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" style={{ backgroundColor: c.paper }} contentContainerStyle={{ paddingBottom: 40 }}>
+      <OfflineNote />
       {lastBook && lastCh ? (
           <Pressable onPress={() => router.push(`/read/${lastBook.id}/${lastCh.id}`)} style={[s.card, { backgroundColor: c.card }]} accessibilityRole="link" accessibilityHint="Opens the reader where you left off">
             <Cover coverKey={lastBook.coverKey} width={56} label={coverLabel(lastBook)} />
