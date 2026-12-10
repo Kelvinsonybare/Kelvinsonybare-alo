@@ -43,9 +43,16 @@ npm run ios
 
 ## Status
 
-Milestone 1 (foundations) is in. Both apps have language onboarding, Home, book
-pages, a reader, Search, Library and Tonight. Progress is saved on the device.
+**Milestone 1 (foundations):** both apps have language onboarding, Home, book
+pages, a reader, Search, Library and Tonight.
 
-Next: accounts and sync (Supabase), then audio, read-along and offline
-downloads once narration is recorded. In this test build, purchases are
-simulated and sample books have only their opening chapter.
+**Milestone 2 (accounts and sync):** optional accounts on web and iPhone.
+Your place in each book and your languages sync between devices (the most
+recent position wins), and everything keeps working offline. Set
+`NEXT_PUBLIC_SUPABASE_*` (web, in Vercel) or `EXPO_PUBLIC_SUPABASE_*` (iPhone,
+in `apps/ios/.env`) to switch accounts on; see the `.env.example` files.
+Database setup: run `supabase/schema.sql` once in the Supabase SQL Editor.
+
+Next: audio, read-along and offline downloads once narration is recorded. In
+this test build, purchases are simulated and sample books have only their
+opening chapter.
