@@ -13,6 +13,7 @@ import { AccountProvider } from "@/lib/account";
 export const metadata: Metadata = {
   title: { default: "Àlọ́", template: "%s · Àlọ́" },
   description: "Read, listen, or read along with African books and folktales.",
+  applicationName: "Àlọ́",
 };
 
 export const viewport: Viewport = {
