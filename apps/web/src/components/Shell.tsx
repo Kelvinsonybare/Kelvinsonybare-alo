@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import type { IconName } from "@alo/brand";
 import { useAccount } from "@/lib/account";
+import { registerServiceWorker } from "@/lib/offline";
+import { useOnline } from "@/lib/online";
 import { Icon, Mark, Wordmark } from "./Brand";
 
 const nav: { href: string; label: string; icon: IconName }[] = [
@@ -19,9 +22,16 @@ const active = (path: string, href: string) => (href === "/" ? path === "/" : pa
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const { enabled, session } = useAccount();
+  const online = useOnline();
+  useEffect(registerServiceWorker, []);
   const who = (session?.user.user_metadata?.display_name as string | undefined) ?? session?.user.email;
   const bare = path.startsWith("/welcome") || path.startsWith("/read/");
-  if (bare) return <>{children}</>;
+  const banner = !online && (
+    <p role="status" className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-palm-tint px-4 py-2 text-[14px] font-medium text-palm">
+      <Icon name="wifiOff" size={16} />Offline. Downloaded books still work.
+    </p>
+  );
+  if (bare) return <>{banner}{children}</>;
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[232px_1fr]">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">Skip to content</a>
@@ -50,7 +60,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <p className="px-2 text-[12px] leading-snug text-ink-3">Test build. Purchases are simulated.</p>
         </div>
       </aside>
-      <main id="main" className="pb-24 md:pb-10">{children}</main>
+      <main id="main" className="pb-24 md:pb-10">{banner}{children}</main>
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t border-hair bg-paper/95 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur md:hidden">
         {nav.map((n) => {
           const on = active(path, n.href);

@@ -29,7 +29,13 @@ test("books from both sides are kept", () => {
 
 test("row round trip keeps the position and time", () => {
   const orig = p("salt", "salt-1", Date.parse("2026-12-09T10:00:00Z"));
-  assert.deepEqual(fromRow(toRow("u1", orig)), orig);
+  assert.deepEqual(fromRow(toRow("u1", orig)), { ...orig, status: "reading" });
+});
+
+test("finished status survives the round trip", () => {
+  const done = { ...p("moon", "sun-3", Date.parse("2026-12-10T10:00:00Z")), status: "finished" as const };
+  assert.equal(fromRow(toRow("u1", done))?.status, "finished");
+  assert.equal(toRow("u1", p("x", "x-1", 1)).status, "reading");
 });
 
 test("auth errors read as plain words", () => {

@@ -4,6 +4,7 @@ import { catalogue, estimatedMinutes, getBook, languages } from "@alo/catalogue"
 import { Cover, Icon } from "@/components/Brand";
 import { Marked } from "@/components/Marked";
 import { altFor } from "@/components/Rows";
+import { DownloadButton } from "@/components/DownloadButton";
 
 export function generateStaticParams() {
   return catalogue.map((b) => ({ id: b.id }));
@@ -49,6 +50,8 @@ export default async function BookPage({ params }: { params: Promise<{ id: strin
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-2.5 md:hidden"><ReadListen bookId={book.id} chapterId={first.id} /></div>
+
+      <DownloadButton bookId={book.id} />
 
       <dl className="mt-6 grid grid-cols-4 border-y border-hair py-3 text-center">
         {info.map(([k, v, s], i) => (

@@ -11,7 +11,7 @@
     "web:build": "npm run build -w @alo/web",
     "ios": "npm run start -w @alo/ios",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test -w @alo/sync"
+    "test": "npm run test -w @alo/sync -w @alo/readalong"
   },
   "engines": {
     "node": ">=20"

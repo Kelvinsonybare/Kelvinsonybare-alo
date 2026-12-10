@@ -17,7 +17,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@alo/sync": "*",
-    "@supabase/supabase-js": "2.119.2"
+    "@supabase/supabase-js": "2.119.2",
+    "@alo/readalong": "*"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",

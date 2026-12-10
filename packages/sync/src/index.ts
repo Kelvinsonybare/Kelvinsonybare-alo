@@ -14,7 +14,13 @@ export interface Progress {
   mode: "read" | "listen" | "readalong";
   /** Milliseconds since epoch, when this position was last changed. */
   updatedAt: number;
+  /** Set once the reader reaches the end of the last chapter. */
+  status?: "reading" | "finished";
 }
+
+/** Download and audio preferences, stored on the profile. */
+export interface Settings { dataSaver: boolean; wifiOnly: boolean }
+export const defaultSettings: Settings = { dataSaver: true, wifiOnly: true };
 
 export type ProgressMap = Record<string, Progress>;
 
@@ -34,7 +40,7 @@ export interface LibraryRow {
 export const toRow = (userId: string, p: Progress): LibraryRow => ({
   user_id: userId,
   book_id: p.bookId,
-  status: "reading",
+  status: p.status ?? "reading",
   mode: p.mode,
   chapter_id: p.chapterId,
   paragraph: p.paragraph,
@@ -45,7 +51,7 @@ export const toRow = (userId: string, p: Progress): LibraryRow => ({
 
 export const fromRow = (r: LibraryRow): Progress | null =>
   r.chapter_id
-    ? { bookId: r.book_id, chapterId: r.chapter_id, paragraph: r.paragraph, mode: r.mode, updatedAt: Date.parse(r.updated_at) }
+    ? { bookId: r.book_id, chapterId: r.chapter_id, paragraph: r.paragraph, mode: r.mode, updatedAt: Date.parse(r.updated_at), status: r.status === "finished" ? "finished" : "reading" }
     : null;
 
 /**
@@ -97,6 +103,17 @@ export async function pushLanguages(db: SupabaseClient, userId: string, language
   if (error) throw error;
 }
 
+export async function pullSettings(db: SupabaseClient, userId: string): Promise<Settings | null> {
+  const { data, error } = await db.from("profiles").select("data_saver, wifi_only").eq("id", userId).maybeSingle();
+  if (error) throw error;
+  return data ? { dataSaver: data.data_saver, wifiOnly: data.wifi_only } : null;
+}
+
+export async function pushSettings(db: SupabaseClient, userId: string, s: Settings): Promise<void> {
+  const { error } = await db.from("profiles").update({ data_saver: s.dataSaver, wifi_only: s.wifiOnly }).eq("id", userId);
+  if (error) throw error;
+}
+
 /**
  * Full sync after sign-in or when the app comes back to the foreground:
  * pull, merge, upload what's newer here, and return the merged state.
@@ -110,7 +127,8 @@ export async function syncAll(db: SupabaseClient, userId: string, local: { progr
   // A fresh account has the default ['en']; the device's own choice wins then.
   if (local.languages && (!remoteLangs || (remoteLangs.length === 1 && remoteLangs[0] === "en"))) await pushLanguages(db, userId, local.languages);
   else if (remoteLangs) languages = remoteLangs;
-  return { progress: merged, languages, uploaded: toUpload.length };
+  const settings = (await pullSettings(db, userId)) ?? defaultSettings;
+  return { progress: merged, languages, settings, uploaded: toUpload.length };
 }
 
 /** Friendly words for the auth errors people actually hit. */
