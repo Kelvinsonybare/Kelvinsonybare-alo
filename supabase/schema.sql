@@ -52,6 +52,16 @@ create table if not exists public.purchases (
   created_at timestamptz not null default now()
 );
 
+-- Table access for signed-in readers ---------------------------------------------
+-- Newer Supabase projects don't expose new tables automatically. Signed-in
+-- readers get exactly what the app needs; row-level security below still limits
+-- every row to its owner. Visitors who aren't signed in get nothing.
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.library_items to authenticated;
+grant select, insert, update, delete on public.bookmarks to authenticated;
+grant select, insert on public.purchases to authenticated;
+
 -- Row-level security -----------------------------------------------------------
 alter table public.profiles enable row level security;
 alter table public.library_items enable row level security;
